@@ -1,0 +1,90 @@
+/** PDF page index in the Winter 2026-2027 FAA holdover tables publication.
+ *  Page numbers were read from the official PDF headings. They identify the chart page only.
+ *  They are not holdover values.
+ */
+export const FAA_HOLDOVER_PDF_URL =
+  "https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing/FAA-2026-27_Holdover_Tables.pdf";
+
+export const FAA_DEICING_PAGE_URL =
+  "https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing";
+
+export const FAA_CHART_PDF_PAGE: Record<string, number> = {
+  "1": 10,
+  "2": 12,
+  "3": 13,
+  "20": 33,
+  "57": 74,
+  "21": 34,
+  "22": 35,
+  "23": 36,
+  "24": 37,
+  "25": 38,
+  "26": 39,
+  "27": 40,
+  "28": 41,
+  "29": 42,
+  "30": 43,
+  "31": 44,
+  "32": 45,
+  "33": 46,
+  "34": 47,
+  "35": 48,
+  "36": 49,
+  "37": 50,
+  "38": 51,
+  "39": 52,
+  "40": 53,
+  "41": 54,
+  "42": 55,
+  "43": 56,
+  "44": 57,
+  "45": 58,
+  "46": 59,
+  "47": 60,
+  "48": 61,
+  "49": 62,
+  "50": 63,
+  "51": 64,
+  "52": 65,
+  "ADJ-1": 96,
+  "ADJ-2": 98,
+  "ADJ-3": 99,
+  "ADJ-20": 119,
+  "ADJ-21": 120,
+  "ADJ-22": 121,
+  "ADJ-23": 122,
+  "ADJ-24": 123,
+  "ADJ-25": 124,
+  "ADJ-26": 125,
+  "ADJ-27": 126,
+  "ADJ-28": 127,
+  "ADJ-29": 128,
+  "ADJ-30": 129,
+  "ADJ-31": 130,
+  "ADJ-32": 131,
+  "ADJ-33": 132,
+  "ADJ-34": 133,
+  "ADJ-35": 134,
+  "ADJ-36": 135,
+  "ADJ-37": 136,
+  "ADJ-38": 137,
+  "ADJ-39": 138,
+  "ADJ-40": 139,
+  "ADJ-41": 140,
+  "ADJ-42": 141,
+  "ADJ-43": 142,
+  "ADJ-44": 143,
+  "ADJ-45": 144,
+  "ADJ-46": 145,
+  "ADJ-47": 146,
+  "ADJ-48": 147,
+  "ADJ-49": 148,
+  "ADJ-50": 149,
+  "ADJ-51": 150,
+  "ADJ-52": 151,
+};
+
+export function pdfPageForTable(tableNumber: string | null): number | null {
+  if (!tableNumber) return null;
+  return FAA_CHART_PDF_PAGE[tableNumber] ?? null;
+}

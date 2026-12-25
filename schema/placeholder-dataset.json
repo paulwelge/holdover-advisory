@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "2.0.0",
+  "datasetId": "faa-hot-placeholder-unverified",
+  "winterSeason": "2026-2027",
+  "publicationDate": "2026-08-11",
+  "revisionIdentifier": "Original Issue",
+  "officialSourceUrl": "https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing",
+  "sourceDocuments": [],
+  "validationStatus": "unverified_placeholder",
+  "operationalUseAuthorized": false,
+  "tables": [],
+  "fluids": [],
+  "revisionHistory": [
+    {
+      "eventId": "placeholder-created",
+      "occurredAt": "2026-12-24T00:00:00Z",
+      "eventType": "discovered",
+      "summary": "Placeholder only. No FAA holdover cells, footnotes, or chart coordinates are loaded.",
+      "actor": "requirements-baseline"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "rulesetId": "thrive-winter-ops-rev2-pending-source-review",
+  "manualTitle": "Thrive Aviation Winter Operations Manual",
+  "manualRevision": "2",
+  "manualDate": "2026-10-27",
+  "sourceDocumentSupplied": false,
+  "validationStatus": "requirements_trace_only",
+  "operationalUseAuthorized": false,
+  "regulatoryBasis": [
+    "Operations Specification A041",
+    "14 CFR 135.227(b)(1)",
+    "Thrive does not have an approved deicing program under 14 CFR 135.227(b)(3)"
+  ],
+  "prohibitedDepartureConditions": [
+    {
+      "id": "heavy-snow",
+      "condition": "heavy snow",
+      "countdownAllowed": false
+    },
+    {
+      "id": "ice-pellets",
+      "condition": "ice pellets",
+      "countdownAllowed": false
+    },
+    {
+      "id": "small-hail",
+      "condition": "small hail",
+      "countdownAllowed": false
+    },
+    {
+      "id": "heavy-ice-pellets",
+      "condition": "heavy ice pellets",
+      "countdownAllowed": false
+    },
+    {
+      "id": "moderate-or-heavy-freezing-rain",
+      "condition": "moderate or heavy freezing rain",
+      "countdownAllowed": false
+    },
+    {
+      "id": "hail",
+      "condition": "hail",
+      "countdownAllowed": false
+    }
+  ],
+  "cautions": [
+    {
+      "id": "freezing-drizzle",
+      "condition": "freezing drizzle",
+      "action": "Advise crews to avoid departure. If departing, remind the crew of the required exterior tactile inspection of the wing leading edges and any suspect critical surface."
+    },
+    {
+      "id": "freezing-fog",
+      "condition": "freezing fog",
+      "action": "Advise crews to avoid departure. If departing, remind the crew of the required exterior tactile inspection of the wing leading edges and any suspect critical surface."
+    }
+  ],
+  "standingRequirements": [
+    "Preserve the pretakeoff contamination check regardless of remaining holdover time.",
+    "Do not present allowance times as an authorized alternative.",
+    "Require reassessment when conditions change.",
+    "Distinguish Thrive-prohibited conditions from cases where no FAA holdover time exists.",
+    "Distinguish snow pellets from small hail when weather reporting is ambiguous."
+  ],
+  "notes": [
+    "This ruleset was transcribed from the project requirements, not from a line-by-line review of the Winter Operations Manual.",
+    "Replace this file after the manual is supplied and independently reviewed.",
+    "Company rules remain separate from the FAA dataset."
+  ]
+}

@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thrive.example/schemas/faa-hot-dataset.schema.json",
+  "title": "FAA Holdover Time Dataset",
+  "description": "Platform-independent master dataset for Type I and Type IV holdover lookups. Operational values may be present only after independent verification. This schema does not contain holdover values.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "datasetId",
+    "winterSeason",
+    "publicationDate",
+    "revisionIdentifier",
+    "officialSourceUrl",
+    "sourceDocuments",
+    "validationStatus",
+    "operationalUseAuthorized",
+    "tables",
+    "fluids",
+    "revisionHistory"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "2.0.0" },
+    "datasetId": { "type": "string", "minLength": 1 },
+    "winterSeason": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{4}$" },
+    "publicationDate": { "type": "string", "format": "date" },
+    "revisionIdentifier": { "type": "string", "minLength": 1 },
+    "officialSourceUrl": {
+      "type": "string",
+      "const": "https://www.faa.gov/other_visit/aviation_industry/airline_operators/airline_safety/deicing"
+    },
+    "sourceDocuments": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/sourceDocument" }
+    },
+    "validationStatus": {
+      "type": "string",
+      "enum": ["unverified_placeholder", "candidate", "verified", "superseded", "rolled_back"]
+    },
+    "operationalUseAuthorized": { "type": "boolean", "const": false },
+    "validationRecord": { "$ref": "#/$defs/validationRecord" },
+    "tables": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/holdoverTable" }
+    },
+    "fluids": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/fluidRecord" }
+    },
+    "snowfallIntensityTable": { "$ref": "#/$defs/snowfallIntensityTable" },
+    "revisionHistory": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/revisionEvent" }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "validationStatus": { "const": "verified" } },
+        "required": ["validationStatus"]
+      },
+      "then": {
+        "required": ["validationRecord", "snowfallIntensityTable"],
+        "properties": {
+          "sourceDocuments": { "minItems": 1 },
+          "tables": { "minItems": 1 },
+          "fluids": { "minItems": 1 }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sourceDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "url", "filename", "mediaType", "sha256", "retrievedAt"],
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["holdover_tables_pdf", "holdover_tables_word", "general_information"]
+        },
+        "url": { "type": "string", "format": "uri" },
+        "filename": { "type": "string" },
+        "mediaType": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "retrievedAt": { "type": "string", "format": "date-time" },
+        "pageCount": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "validationRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer", "reviewedAt", "sourceDocumentSha256"],
+      "properties": {
+        "reviewer": { "type": "string" },
+        "reviewedAt": { "type": "string", "format": "date-time" },
+        "sourceDocumentSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "notes": { "type": "string" }
+      }
+    },
+    "holdoverTable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tableId",
+        "faaTableNumber",
+        "title",
+        "fluidType",
+        "pdfPageLabel",
+        "temperatureBands",
+        "columns",
+        "cells",
+        "footnotes",
+        "cautions",
+        "limitations"
+      ],
+      "properties": {
+        "tableId": { "type": "string" },
+        "faaTableNumber": { "type": "string" },
+        "title": { "type": "string" },
+        "fluidType": { "type": "string", "enum": ["I", "IV", "frost", "supplemental"] },
+        "productId": { "type": ["string", "null"] },
+        "surfaceMaterial": {
+          "type": ["string", "null"],
+          "enum": ["aluminum_metallic", "composite", null]
+        },
+        "genericTypeIv": { "type": "boolean" },
+        "adjustedTable": { "type": "boolean", "const": false },
+        "pdfDocumentRole": { "type": "string", "const": "holdover_tables_pdf" },
+        "pdfPageLabel": { "type": "string" },
+        "pdfPageIndex": { "type": "integer", "minimum": 1 },
+        "temperatureBands": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/temperatureBand" }
+        },
+        "columns": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/precipitationColumn" }
+        },
+        "cells": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/holdoverCell" }
+        },
+        "footnotes": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/footnote" }
+        },
+        "cautions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "temperatureBand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["bandId", "label", "minInclusive", "maxInclusive"],
+      "properties": {
+        "bandId": { "type": "string" },
+        "label": { "type": "string" },
+        "minC": { "type": ["number", "null"] },
+        "maxC": { "type": ["number", "null"] },
+        "minInclusive": { "type": "boolean" },
+        "maxInclusive": { "type": "boolean" }
+      }
+    },
+    "precipitationColumn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["columnId", "label", "category"],
+      "properties": {
+        "columnId": { "type": "string" },
+        "label": { "type": "string" },
+        "category": { "type": "string" },
+        "intensity": {
+          "type": ["string", "null"],
+          "enum": ["very_light", "light", "moderate", "heavy", null]
+        }
+      }
+    },
+    "holdoverCell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cellId",
+        "rowBandId",
+        "columnId",
+        "publishedText",
+        "noGuidelines",
+        "coordinates"
+      ],
+      "properties": {
+        "cellId": { "type": "string" },
+        "rowBandId": { "type": "string" },
+        "columnId": { "type": "string" },
+        "concentration": { "type": ["string", "null"] },
+        "publishedText": { "type": "string" },
+        "lowerMinutes": { "type": ["integer", "null"], "minimum": 0 },
+        "upperMinutes": { "type": ["integer", "null"], "minimum": 0 },
+        "noGuidelines": { "type": "boolean" },
+        "footnoteRefs": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "coordinates": { "$ref": "#/$defs/cellCoordinates" }
+      }
+    },
+    "cellCoordinates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pageIndex", "x", "y", "width", "height", "unit"],
+      "properties": {
+        "pageIndex": { "type": "integer", "minimum": 1 },
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "width": { "type": "number", "exclusiveMinimum": 0 },
+        "height": { "type": "number", "exclusiveMinimum": 0 },
+        "unit": { "type": "string", "enum": ["pdf_point", "normalized"] }
+      }
+    },
+    "footnote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["noteId", "text"],
+      "properties": {
+        "noteId": { "type": "string" },
+        "text": { "type": "string" }
+      }
+    },
+    "fluidRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fluidId",
+        "fluidType",
+        "manufacturer",
+        "product",
+        "tableId",
+        "concentrations",
+        "acceptanceTableNumber",
+        "listedForAntiIcing",
+        "limitations"
+      ],
+      "properties": {
+        "fluidId": { "type": "string" },
+        "fluidType": { "type": "string", "enum": ["I", "IV"] },
+        "manufacturer": { "type": "string" },
+        "product": { "type": "string" },
+        "tableId": { "type": "string" },
+        "concentrations": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "acceptanceTableNumber": { "type": "string", "enum": ["58", "61"] },
+        "listedForAntiIcing": { "type": "boolean" },
+        "lowestOperationalUseTemperatureC": { "type": ["number", "null"] },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "snowfallIntensityTable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["faaTableNumber", "pdfPageLabel", "rows", "notes"],
+      "properties": {
+        "faaTableNumber": { "type": "string", "const": "57" },
+        "pdfPageLabel": { "type": "string" },
+        "rows": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/snowfallIntensityRow" }
+        },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "snowfallIntensityRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visibilityLabel",
+        "dayAtOrBelowThreshold",
+        "dayAboveThreshold",
+        "nightAtOrBelowThreshold",
+        "nightAboveThreshold"
+      ],
+      "properties": {
+        "visibilityLabel": { "type": "string" },
+        "visibilitySmMaxInclusive": { "type": ["number", "null"] },
+        "dayAtOrBelowThreshold": { "$ref": "#/$defs/snowfallIntensity" },
+        "dayAboveThreshold": { "$ref": "#/$defs/snowfallIntensity" },
+        "nightAtOrBelowThreshold": { "$ref": "#/$defs/snowfallIntensity" },
+        "nightAboveThreshold": { "$ref": "#/$defs/snowfallIntensity" }
+      }
+    },
+    "snowfallIntensity": {
+      "type": "string",
+      "enum": ["very_light", "light", "moderate", "heavy"]
+    },
+    "revisionEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["eventId", "occurredAt", "eventType", "summary"],
+      "properties": {
+        "eventId": { "type": "string" },
+        "occurredAt": { "type": "string", "format": "date-time" },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "discovered",
+            "downloaded",
+            "extracted",
+            "compared",
+            "tests_passed",
+            "tests_failed",
+            "submitted_for_review",
+            "verified",
+            "activated",
+            "superseded",
+            "rolled_back",
+            "extraction_failed"
+          ]
+        },
+        "summary": { "type": "string" },
+        "actor": { "type": "string" }
+      }
+    }
+  }
+}
